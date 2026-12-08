@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <header>
+      <h1>📝 Note Pro</h1>
+      <button id="new-note" title="یادداشت جدید">+ جدید</button>
+    </header>
+    <input id="search" type="search" placeholder="جستجو در یادداشت‌ها یا برچسب‌ها...">
+    <ul id="note-list"></ul>
+    <footer>
+      <button id="export">خروجی Markdown</button>
+      <button id="theme">🌓 تم</button>
+    </footer>
+  </aside>
+
+  <main class="editor" id="editor" hidden>
+    <input id="title" placeholder="عنوان">
+    <input id="tags" placeholder="برچسب‌ها (با کاما جدا کنید)">
+    <textarea id="body" placeholder="بنویسید..."></textarea>
+    <div class="bar">
+      <span id="meta"></span>
+      <button id="pin">📌 پین</button>
+      <button id="delete" class="danger">حذف</button>
+    </div>
+  </main>
+
+  <p class="empty" id="empty">یک یادداشت انتخاب کنید یا یادداشت جدید بسازید.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
