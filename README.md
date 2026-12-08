@@ -76,6 +76,10 @@ note/
    ```
 4. Pull Request باز کنید
 
+## 📓 یادداشت فارسی
+
+[یادداشت فارسی](./pair.txt) — نوشته‌شده به صورت مشترک ([PAIR.md](./PAIR.md))
+
 ## 👥 سازندگان
 
 - [Mohammad Ali Afsharnia](https://github.com/ma-afshar)
