@@ -13,9 +13,13 @@
       <button id="new-note" title="یادداشت جدید">+ جدید</button>
     </header>
     <input id="search" type="search" placeholder="جستجو در یادداشت‌ها یا برچسب‌ها...">
+    <div id="tag-filter" class="chips"></div>
     <ul id="note-list"></ul>
     <footer>
-      <button id="export">خروجی Markdown</button>
+      <button id="export">خروجی MD</button>
+      <button id="backup" title="پشتیبان JSON">💾</button>
+      <button id="import" title="ورود از فایل">📥</button>
+      <input id="file" type="file" accept=".json,.md,.txt" hidden>
       <button id="theme">🌓 تم</button>
     </footer>
   </aside>
@@ -23,9 +27,11 @@
   <main class="editor" id="editor" hidden>
     <input id="title" placeholder="عنوان">
     <input id="tags" placeholder="برچسب‌ها (با کاما جدا کنید)">
-    <textarea id="body" placeholder="بنویسید..."></textarea>
+    <textarea id="body" placeholder="بنویسید... (Markdown پشتیبانی می‌شود)"></textarea>
+    <div id="preview" class="preview" hidden></div>
     <div class="bar">
       <span id="meta"></span>
+      <button id="toggle-preview">👁 پیش‌نمایش</button>
       <button id="pin">📌 پین</button>
       <button id="delete" class="danger">حذف</button>
     </div>
