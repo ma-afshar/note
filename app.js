@@ -109,7 +109,8 @@ function render() {
 function current() { return notes.find((n) => n.id === currentId); }
 
 function metaText(n) {
-  return wordCount(n.body) + " کلمه · آخرین ویرایش: " + new Date(n.updated).toLocaleString("fa-IR");
+  const w = wordCount(n.body);
+  return w + " کلمه · ≈" + Math.max(1, Math.ceil(w / 200)) + " دقیقه مطالعه · آخرین ویرایش: " + new Date(n.updated).toLocaleString("fa-IR");
 }
 
 function showPreview() {
@@ -166,6 +167,15 @@ $("pin").onclick = () => {
   n.pinned = !n.pinned;
   save();
   open(n.id);
+};
+
+$("duplicate").onclick = () => {
+  const n = current();
+  if (!n) return;
+  const c = { ...n, id: crypto.randomUUID(), title: n.title + " (کپی)", tags: [...n.tags], pinned: false, updated: Date.now() };
+  notes.unshift(c);
+  save();
+  open(c.id);
 };
 
 $("delete").onclick = () => {
